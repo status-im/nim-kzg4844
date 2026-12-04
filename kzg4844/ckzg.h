@@ -29,6 +29,13 @@
 // To prevent these issues, offending function signatures are replaced
 // with ones that lack C `const` annotations.
 
+#ifdef __BLST_H__
+// blst.h was already included, e.g. by a nim-blscurve that includes it
+// unmodified. Redeclaring the functions below would then conflict with
+// its declarations, so they are kept.
+#include "./csources/src/ckzg.h"
+#else
+
 #define blst_p1s_to_affine blst_p1s_to_affine_replaced
 #define blst_p1s_add blst_p1s_add_replaced
 #define blst_p1s_mult_wbits_precompute blst_p1s_mult_wbits_precompute_replaced
@@ -104,5 +111,7 @@ void blst_p2s_tile_pippenger(blst_p2 *ret, blst_p2_affine *points[],
 void blst_miller_loop_n(blst_fp12 *ret, blst_p2_affine *Qs[],
                                         blst_p1_affine *Ps[],
                                         size_t n);
+
+#endif
 
 #endif
